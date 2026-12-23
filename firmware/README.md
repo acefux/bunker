@@ -1,5 +1,8 @@
 # Irrigation controller (Node 1, UNO version)
 
+> **Do not load or wire this up. It is for the wrong board.** The live irrigation controller is an ESP32 running
+> ESPHome. This UNO version was written by mistake and is kept only as a reference for the screen layout.
+
 UNO R3 + 4-channel relay board + TJC3224T028 2.8" touchscreen, in the Hammond 1591XXF box.
 It runs the dashboard's P0-P3 timetable for Rooms A and B on its own, with no network.
 It does not talk to the dashboard or Home Assistant.
