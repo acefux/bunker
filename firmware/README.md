@@ -6,6 +6,12 @@ It does not talk to the dashboard or Home Assistant.
 
 ![Screen pages](screens.png)
 
+## Before you start
+
+**Do sections 1 to 3 with the mains plug out and in sight, and the pump and valves disconnected.** Power the
+UNO, screen and relay board only from a computer, through the UNO's USB socket. Never plug the box into the wall
+with its lid off.
+
 ## 1. Prepare the screen (once)
 
 The UNO draws every page. The screen itself only needs a blank page and two fonts.
@@ -24,7 +30,7 @@ If the picture is upside down in the lid, choose 270 in place of 90 and repeat.
 
 ## 2. Wire it
 
-**Unplug the box from the wall first.** It has mains inside.
+**The box must be unplugged from the wall.** It has mains inside. Unplug the USB cable too while you change wires.
 
 | From | To |
 |---|---|
@@ -51,9 +57,11 @@ by minutes a day.
 Open `irrigation_controller/irrigation_controller.ino` in the Arduino IDE, choose Arduino UNO, upload.
 No extra libraries are needed.
 
-Test with the pump and valves **disconnected** and listen for the relays: MANUAL > ROOM A should click the
+Still on USB power only, with the pump and valves **disconnected**, listen for the relays: MANUAL > ROOM A should click the
 Room A relay, then the pump relay one second later. Then set the clock, both rooms' values, and turn AUTO on.
 It starts with AUTO off.
+
+Then unplug the USB cable, reconnect the pump and valves, close the lid, and only then plug into a GFCI outlet.
 
 ## How it behaves
 
@@ -64,8 +72,10 @@ It starts with AUTO off.
 - A shot missed during a power cut is skipped, not made up later.
 - If the screen fails, watering carries on.
 
-These are software limits. A relay can weld shut, so keep a float switch or overflow protection that cuts the
-pump by itself.
+**These are software limits, and there is no daily limit.** The 10 minutes is per run: long shots set close together can
+run the pump for most of the day. A relay can also weld shut. So fit a high-water or leak cutoff that
+breaks the pump's power by itself, and test it before you leave the pump unattended. The optional float switch on D8
+doesn't do that job: it only senses a low tank, and works through this code.
 
 ## Fault finding
 
